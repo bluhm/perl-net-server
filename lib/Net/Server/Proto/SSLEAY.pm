@@ -376,7 +376,7 @@ sub syswrite {
     my $tries = 5;
     while ($tries-->0) {
         $! = 0;
-        my $wrote = Net::SSLeay::write($ssl, $buf);
+        my $wrote = Net::SSLeay::write($ssl, $content);
         return $wrote if $wrote >= 0;
         return if $client->SSLeay_check_perm("SSLEAY syswrite");
     }
